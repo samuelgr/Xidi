@@ -1009,6 +1009,60 @@ namespace XidiTest
     TEST_ASSERT(0 == numObjectDataElements);
   }
 
+  // Verifies that Xidi correctly accepts calls using the legacy version of the device data
+  // structure.
+  TEST_CASE(VirtualDirectInputDevice_GetDeviceData_LegacyDirectInputVersion)
+  {
+    constexpr DWORD kBufferSize = 16;
+    constexpr DIPROPDWORD kBufferSizeProperty = {
+        .diph =
+            {.dwSize = sizeof(DIPROPDWORD),
+             .dwHeaderSize = sizeof(DIPROPHEADER),
+             .dwObj = 0,
+             .dwHow = DIPH_DEVICE},
+        .dwData = kBufferSize};
+    constexpr SPhysicalState kPhysicalState = {
+        .deviceStatus = EPhysicalDeviceStatus::Ok,
+        .stick = {0, 0, 0, 0},
+        .button = ButtonSet({EPhysicalButton::A})};
+
+    // Set based on the number of controller elements present in the above XINPUT_STATE structure
+    // that are also contained in STestDataPacket. This is a minimal test case with just a single
+    // event, namely a button press, to verify that the legacy version of DirectInput basically
+    // works correctly.
+    constexpr DWORD kExpectedNumEvents = 1;
+
+    MockPhysicalController physicalController(kTestControllerIdentifier, kTestMapper);
+    VirtualDirectInputDevice<EDirectInputVersion::kLegacyA> diController(
+        CreateTestVirtualController());
+    TEST_ASSERT(DI_OK == diController.SetDataFormat(&kTestFormatSpec));
+    TEST_ASSERT(
+        DI_OK ==
+        diController.SetProperty(DIPROP_BUFFERSIZE, (LPCDIPROPHEADER)&kBufferSizeProperty));
+
+    // This must occur after the buffer size property is set because the latter enables event
+    // buffering.
+    diController.GetVirtualController().RefreshState(
+        kTestMapper.MapStatePhysicalToVirtual(kPhysicalState, kTestControllerIdentifier));
+
+    // Setting the data type to the legacy version of the structure is key to this test case. It is
+    // defined identically to DIDEVICEOBJECTDATA for all versions of DirectInput below 8, with 8
+    // using an #ifdef guard to add a new field to DEDEVICEOBJECTDATA.
+    DIDEVICEOBJECTDATA_DX3 objectData[kBufferSize]{};
+    DWORD numObjectDataElements = _countof(objectData);
+
+    // Simply verify that the parameters are all accepted for the legacy version of DirectInput and
+    // that the expected number of events are returned.
+    TEST_ASSERT(
+        DI_OK ==
+        diController.GetDeviceData(
+            sizeof(DIDEVICEOBJECTDATA_DX3),
+            reinterpret_cast<DIDEVICEOBJECTDATA*>(objectData),
+            &numObjectDataElements,
+            0));
+    TEST_ASSERT(kExpectedNumEvents == numObjectDataElements);
+  }
+
   // Data format is not set. This is expected to cause the method to fail.
   TEST_CASE(VirtualDirectInputDevice_GetDeviceData_DataFormatNotSet)
   {

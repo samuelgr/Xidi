@@ -1676,12 +1676,18 @@ namespace Xidi
     constexpr Infra::Message::ESeverity kMethodSeverity = Infra::Message::ESeverity::SuperDebug;
     constexpr Infra::Message::ESeverity kMethodSeverityForError = Infra::Message::ESeverity::Info;
 
-    // DIDEVICEOBJECTDATA and DIDEVICEOBJECTDATA_DX3 are defined identically for all DirectInput
-    // versions below 8. There is therefore no need to differentiate, as the distinction between
-    // "dinput" and "dinput8" takes care of it.
+    // With both DirectInput versions 8 and legacy combined into the same implementation we need to
+    // check explicitly for which structure layout is in use. The actual field names are the same,
+    // but DirectInput version 8 uses an #ifdef guard to add a new field to the existing structure
+    // of the same name, thus changing the structure size and breaking a simple
+    // sizeof(DIDEVICEOBJECTDATA).
+
+    constexpr DWORD kExpectedDeviceObjectDataSize =
+        (DirectInputVersionIs8<diVersion> ? sizeof(DIDEVICEOBJECTDATA)
+                                          : sizeof(DIDEVICEOBJECTDATA_DX3));
 
     if ((false == IsApplicationDataFormatSet()) || (nullptr == pdwInOut) ||
-        (sizeof(DIDEVICEOBJECTDATA) != cbObjectData))
+        (kExpectedDeviceObjectDataSize != cbObjectData))
       LOG_INVOCATION_AND_RETURN(DIERR_INVALIDPARAM, kMethodSeverityForError);
 
     switch (dwFlags)
