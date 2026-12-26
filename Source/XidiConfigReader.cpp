@@ -65,6 +65,16 @@ namespace Xidi
            ConfigurationFileLayoutNameAndValueType(
                Strings::kStrConfigurationSettingControllerBackend, EValueType::String)}),
       ConfigurationFileLayoutSection(
+          Strings::kStrConfigurationSectionImport,
+          {
+              ConfigurationFileLayoutNameAndValueType(
+                  Strings::kStrConfigurationSettingImportDirectInput, EValueType::String),
+              ConfigurationFileLayoutNameAndValueType(
+                  Strings::kStrConfigurationSettingImportDirectInput8, EValueType::String),
+              ConfigurationFileLayoutNameAndValueType(
+                  Strings::kStrConfigurationSettingImportWinMM, EValueType::String),
+          }),
+      ConfigurationFileLayoutSection(
           Strings::kStrConfigurationSectionLog,
           {
               ConfigurationFileLayoutNameAndValueType(

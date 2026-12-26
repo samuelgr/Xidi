@@ -115,6 +115,16 @@ namespace Xidi
       return &mutableImportTableWinMM;
     }
 
+    /// Retrieves the library path for the WinMM library that should be used for importing
+    /// functions.
+    /// @return Library path.
+    static std::wstring_view GetImportLibraryPath(void)
+    {
+      return Globals::GetConfigurationData()[Strings::kStrConfigurationSectionImport]
+                                            [Strings::kStrConfigurationSettingImportWinMM]
+                                                .ValueOr(Strings::GetSystemLibraryFilenameWinMM());
+    }
+
     /// Dynamically loads the WinMM library and sets up all imported function calls.
     static void Initialize(void)
     {
@@ -124,7 +134,7 @@ namespace Xidi
           initializeFlag,
           []() -> void
           {
-            std::wstring_view libraryPath = Strings::GetSystemLibraryFilenameWinMM();
+            std::wstring_view libraryPath = GetImportLibraryPath();
             Infra::Message::OutputFormatted(
                 Infra::Message::ESeverity::Debug,
                 L"Attempting to import WinMM functions from %s.",

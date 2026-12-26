@@ -172,6 +172,17 @@ namespace Xidi
           libraryPath);
     }
 
+    /// Retrieves the library path for the DirectInput 8 library that should be used for importing
+    /// functions.
+    /// @return Library path.
+    static std::wstring_view GetImportLibraryPathVersion8(void)
+    {
+      return Globals::GetConfigurationData()
+          [Strings::kStrConfigurationSectionImport]
+          [Strings::kStrConfigurationSettingImportDirectInput8]
+              .ValueOr(Strings::GetSystemLibraryFilenameDirectInput8());
+    }
+
     /// Dynamically loads the DirectInput 8 and sets up all imported function calls.
     static void InitializeVersion8(void)
     {
@@ -180,7 +191,7 @@ namespace Xidi
           initializeFlag,
           []() -> void
           {
-            std::wstring_view libraryPath = Strings::GetSystemLibraryFilenameDirectInput8();
+            std::wstring_view libraryPath = GetImportLibraryPathVersion8();
             Infra::Message::OutputFormatted(
                 Infra::Message::ESeverity::Debug,
                 L"Attempting to import DirectInput 8 functions from %s.",
@@ -204,7 +215,18 @@ namespace Xidi
           });
     }
 
-    /// Dynamically loads the DirectInput 8 and sets up all imported function calls.
+    /// Retrieves the library path for the DirectInput legacy library that should be used for
+    /// importing functions.
+    /// @return Library path.
+    static std::wstring_view GetImportLibraryPathVersionLegacy(void)
+    {
+      return Globals::GetConfigurationData()[Strings::kStrConfigurationSectionImport]
+                                            [Strings::kStrConfigurationSettingImportDirectInput]
+                                                .ValueOr(
+                                                    Strings::GetSystemLibraryFilenameDirectInput());
+    }
+
+    /// Dynamically loads the DirectInput legacy library and sets up all imported function calls.
     static void InitializeVersionLegacy(void)
     {
       static std::once_flag initializeFlag;
@@ -212,7 +234,7 @@ namespace Xidi
           initializeFlag,
           []() -> void
           {
-            std::wstring_view libraryPath = Strings::GetSystemLibraryFilenameDirectInput();
+            std::wstring_view libraryPath = GetImportLibraryPathVersionLegacy();
             Infra::Message::OutputFormatted(
                 Infra::Message::ESeverity::Debug,
                 L"Attempting to import DirectInput legacy functions from %s.",
