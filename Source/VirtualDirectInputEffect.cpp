@@ -625,7 +625,7 @@ namespace Xidi
     // values. The effect could either be downloaded, downloaded and (re)started, or none of these.
     if (0 != (dwFlags & DIEP_NODOWNLOAD))
     {
-      return DI_DOWNLOADSKIPPED;
+      return DI_OK;
     }
     else
     {

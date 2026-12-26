@@ -419,8 +419,7 @@ namespace XidiTest
         .cAxes = _countof(axes),
         .rgdwAxes = axes};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
-        diEffect->SetParametersInternal(&effectParameters, (DIEP_AXES | DIEP_NODOWNLOAD)));
+        DI_OK == diEffect->SetParametersInternal(&effectParameters, (DIEP_AXES | DIEP_NODOWNLOAD)));
 
     TEST_ASSERT(true == ffEffect.HasAssociatedAxes());
     constexpr SAssociatedAxes kExpectedAssociatedAxes = {
@@ -446,8 +445,7 @@ namespace XidiTest
         .cAxes = _countof(axes),
         .rgdwAxes = axes};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
-        diEffect->SetParametersInternal(&effectParameters, (DIEP_AXES | DIEP_NODOWNLOAD)));
+        DI_OK == diEffect->SetParametersInternal(&effectParameters, (DIEP_AXES | DIEP_NODOWNLOAD)));
 
     TEST_ASSERT(true == ffEffect.HasAssociatedAxes());
     constexpr SAssociatedAxes kExpectedAssociatedAxes = {
@@ -515,7 +513,7 @@ namespace XidiTest
         .cAxes = 2,
         .rglDirection = directionCartesian};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(&effectParameters, (DIEP_DIRECTION | DIEP_NODOWNLOAD)));
 
     TEST_ASSERT(true == ffEffect.HasDirection());
@@ -550,7 +548,7 @@ namespace XidiTest
         .cAxes = 2,
         .rglDirection = directionPolar};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(&effectParameters, (DIEP_DIRECTION | DIEP_NODOWNLOAD)));
 
     TEST_ASSERT(true == ffEffect.HasDirection());
@@ -584,7 +582,7 @@ namespace XidiTest
         .cAxes = 2,
         .rglDirection = directionSpherical};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(&effectParameters, (DIEP_DIRECTION | DIEP_NODOWNLOAD)));
 
     TEST_ASSERT(true == ffEffect.HasDirection());
@@ -618,7 +616,7 @@ namespace XidiTest
         .cAxes = 2,
         .rglDirection = directionCartesian};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(&effectParameters, (DIEP_DIRECTION | DIEP_NODOWNLOAD)));
 
     TEST_ASSERT(true == ffEffect.HasDirection());
@@ -651,8 +649,7 @@ namespace XidiTest
     constexpr DIEFFECT kParameters = {
         .dwSize = sizeof(DIEFFECT), .dwDuration = (DWORD)kDuration * 1000};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
-        diEffect->SetParametersInternal(&kParameters, (DIEP_DURATION | DIEP_NODOWNLOAD)));
+        DI_OK == diEffect->SetParametersInternal(&kParameters, (DIEP_DURATION | DIEP_NODOWNLOAD)));
 
     TEST_ASSERT(true == ffEffect.HasDuration());
     TEST_ASSERT(kDuration == ffEffect.GetDuration());
@@ -678,7 +675,7 @@ namespace XidiTest
         .dwFadeTime = (DWORD)kEnvelope.fadeTime * 1000};
     const DIEFFECT effectParameters = {.dwSize = sizeof(DIEFFECT), .lpEnvelope = &diEnvelope};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(&effectParameters, (DIEP_ENVELOPE | DIEP_NODOWNLOAD)));
 
     TEST_ASSERT(true == ffEffect.HasEnvelope());
@@ -687,7 +684,7 @@ namespace XidiTest
     constexpr DIEFFECT kParametersClearEnvelope = {
         .dwSize = sizeof(DIEFFECT), .lpEnvelope = nullptr};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(
             &kParametersClearEnvelope, (DIEP_ENVELOPE | DIEP_NODOWNLOAD)));
 
@@ -707,8 +704,7 @@ namespace XidiTest
     constexpr TEffectValue kGain = 1000;
     constexpr DIEFFECT kParameters = {.dwSize = sizeof(DIEFFECT), .dwGain = (DWORD)kGain};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
-        diEffect->SetParametersInternal(&kParameters, (DIEP_GAIN | DIEP_NODOWNLOAD)));
+        DI_OK == diEffect->SetParametersInternal(&kParameters, (DIEP_GAIN | DIEP_NODOWNLOAD)));
     TEST_ASSERT(kGain == ffEffect.GetGain());
   }
 
@@ -726,7 +722,7 @@ namespace XidiTest
     constexpr DIEFFECT kParameters = {
         .dwSize = sizeof(DIEFFECT), .dwSamplePeriod = (DWORD)kSamplePeriod * 1000};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(&kParameters, (DIEP_SAMPLEPERIOD | DIEP_NODOWNLOAD)));
     TEST_ASSERT(kSamplePeriod == ffEffect.GetSamplePeriod());
   }
@@ -745,7 +741,7 @@ namespace XidiTest
     constexpr DIEFFECT kParameters = {
         .dwSize = sizeof(DIEFFECT), .dwStartDelay = (DWORD)kStartDelay * 1000};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(&kParameters, (DIEP_STARTDELAY | DIEP_NODOWNLOAD)));
     TEST_ASSERT(kStartDelay == ffEffect.GetStartDelay());
   }
@@ -764,7 +760,7 @@ namespace XidiTest
     constexpr DIEFFECT kParameters = {
         .dwSize = sizeof(DIEFFECT_DX5), .dwStartDelay = (DWORD)kStartDelay * 1000};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(&kParameters, (DIEP_STARTDELAY | DIEP_NODOWNLOAD)));
     TEST_ASSERT(0 == ffEffect.GetStartDelay());
   }
@@ -786,7 +782,7 @@ namespace XidiTest
         .cbTypeSpecificParams = sizeof(expectedTypeSpecificParameters),
         .lpvTypeSpecificParams = &expectedTypeSpecificParameters};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(&parameters, (DIEP_TYPESPECIFICPARAMS | DIEP_NODOWNLOAD)));
 
     TEST_ASSERT(true == ffEffect.HasTypeSpecificParameters());
@@ -837,7 +833,7 @@ namespace XidiTest
         .cbTypeSpecificParams = sizeof(invalidTypeSpecificParameters),
         .lpvTypeSpecificParams = &invalidTypeSpecificParameters};
     TEST_ASSERT(
-        DI_DOWNLOADSKIPPED ==
+        DI_OK ==
         diEffect->SetParametersInternal(&parameters, (DIEP_TYPESPECIFICPARAMS | DIEP_NODOWNLOAD)));
 
     TEST_ASSERT(true == ffEffect.HasTypeSpecificParameters());
@@ -943,8 +939,7 @@ namespace XidiTest
     ffEffect.SetDuration(100);
     ffEffect.SetTypeSpecificParameters({.valid = true});
 
-    TEST_ASSERT(
-        DI_DOWNLOADSKIPPED == diEffect->SetParametersInternal(&kEffectParameters, DIEP_NODOWNLOAD));
+    TEST_ASSERT(DI_OK == diEffect->SetParametersInternal(&kEffectParameters, DIEP_NODOWNLOAD));
     TEST_ASSERT(false == ffDevice.IsEffectOnDevice(ffEffect.Identifier()));
   }
 
